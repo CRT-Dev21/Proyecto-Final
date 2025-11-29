@@ -1,0 +1,57 @@
+<div class="contenedor">
+  <div class="ventas-container">
+
+  <h1 class="titulo">Reporte de Ventas</h1>
+
+  <div class="resumen-info">
+    <div class="dato">
+      <strong>Ventas:</strong>
+      <span>{{ ventasFiltradas.length }}</span>
+    </div>
+
+    <div class="dato">
+      <strong>Ganancia total:</strong>
+      <span class="monto">$ {{ totalFiltrado }}</span>
+    </div>
+  </div>
+
+  <div class="filtro">
+    <label>Desde:</label>
+    <input type="date" [(ngModel)]="fechaInicio">
+
+    <label>Hasta:</label>
+    <input type="date" [(ngModel)]="fechaFin">
+
+    <button class="btn-buscar" (click)="filtrar()">Buscar</button>
+  </div>
+
+  <table class="tabla" *ngIf="ventasFiltradas.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Fecha</th>
+        <th>Total</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let v of ventasFiltradas">
+        <td>{{ v.id }}</td>
+        <td>{{ v.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>$ {{ v.total }}</td>
+        <td>
+          <button [routerLink]="['/admin/ventas/detalle', v.id]" class="ver-btn">
+            Ver
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="ventasFiltradas.length === 0" class="no-data">
+    No hay ventas registradas para este rango.
+  </p>
+
+</div>
+</div>

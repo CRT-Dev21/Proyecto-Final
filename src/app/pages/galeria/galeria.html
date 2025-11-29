@@ -1,0 +1,20 @@
+<div class="contenedor">
+  <div class="gallery-container">
+  <h2 class="titulo">Galería de Fotos</h2>
+  <p class="intro">Explora algunos de nuestros productos y conoce nuestra papelería.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item" *ngFor="let img of imagenes" (click)="abrirModal(img)">
+      <img [src]="img.src" [alt]="img.titulo">
+    </div>
+  </div>
+
+  <div class="modal-bg" *ngIf="modalAbierto" (click)="cerrarModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <span class="cerrar" (click)="cerrarModal()">×</span>
+      <img [src]="imagenSeleccionada.src">
+      <p>{{ imagenSeleccionada.titulo }}</p>
+    </div>
+  </div>
+</div>
+</div>

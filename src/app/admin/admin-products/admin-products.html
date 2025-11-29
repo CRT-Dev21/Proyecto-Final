@@ -1,0 +1,72 @@
+<div class="contenedor">
+  <div class="admin-container">
+
+  <div class="header">
+    <h2 class="titulo">Administración de Productos</h2>
+    <button class="btn agregar" (click)="abrirModalAgregar()">+ Agregar Producto</button>
+  </div>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Producto</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Imagen</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>$ {{ p.precio }}</td>
+        <td>{{ p.stock }}</td>
+        <td>
+          <img [src]="p.imagen" class="preview">
+        </td>
+        <td class="acciones">
+          <button class="btn editar" (click)="abrirModalEditar(p)">Editar</button>
+          <button class="btn eliminar" (click)="eliminar(p.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+
+<!-- MODAL -->
+<div class="modal" [class.show]="modalAbierto">
+  <div class="modal-content">
+
+    <h2>{{ editando ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
+
+    <label>Nombre</label>
+    <input [(ngModel)]="form.nombre" type="text">
+
+    <label>Descripción</label>
+    <textarea [(ngModel)]="form.descripcion"></textarea>
+
+    <label>Precio</label>
+    <input type="number" [(ngModel)]="form.precio">
+
+    <label>Stock</label>
+    <input type="number" [(ngModel)]="form.stock">
+
+    <label>Imagen</label>
+    <div class="img-upload">
+      <input type="file" accept="image/*" (change)="procesarImagen($event)">
+      <img *ngIf="form.imagen" [src]="form.imagen" class="preview-grande">
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn cancelar" (click)="cerrarModal()">Cancelar</button>
+      <button class="btn guardar" (click)="guardar()">Guardar</button>
+    </div>
+
+  </div>
+</div>
+</div>

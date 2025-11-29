@@ -1,0 +1,47 @@
+<nav class="navbar">
+  
+  <div class="left">
+    <div class="brand" routerLink="/catalogo">
+      <img src="assets/logo/logo.png" alt="Logo" class="brand-logo" />
+      <span class="logo">Papelería Barroso</span>
+    </div>
+
+    <ul class="nav-main" *ngIf="!esAdmin()">
+      <li><a routerLink="/catalogo">Catálogo</a></li>
+      <li><a routerLink="/nosotros">Nosotros</a></li>
+      <li><a routerLink="/galeria">Galería</a></li>
+      <li><a routerLink="/contacto">Contacto</a></li>
+      <li><a routerLink="/preguntas">Preguntas</a></li>
+    </ul>
+
+    <ul class="nav-admin" *ngIf="esAdmin()">
+      <li><a routerLink="/admin/pedidos">📦 Pedidos</a></li>
+      <li><a routerLink="/admin/ventas/registrar">🧾 Registrar Venta</a></li>
+      <li><a routerLink="/admin/ventas">📊 Ventas</a></li>
+      <li><a routerLink="/admin/productos">📁 Productos</a></li>
+    </ul>
+  </div>
+
+  <div class="right">
+
+    <ng-container *ngIf="!isLogged()">
+      <a routerLink="/login" class="btn-login">Login</a>
+      <a routerLink="/registro" class="btn-register">Registro</a>
+    </ng-container>
+
+    <ng-container *ngIf="isLogged()">
+      <div class="user-menu" (click)="toggleUserMenu()">
+
+        <div class="user-icon">👤</div>
+
+        <ul class="dropdown" [class.open]="userMenuOpen">
+          <li><a routerLink="/perfil">Mi perfil</a></li>
+          <li><a (click)="logout()">Cerrar sesión</a></li>
+        </ul>
+      </div>
+    </ng-container>
+
+    <a *ngIf="!esAdmin()" class="cart-icon" routerLink="/carrito">🛒</a>
+
+  </div>
+</nav>

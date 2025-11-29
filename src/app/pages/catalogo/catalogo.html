@@ -1,0 +1,32 @@
+<div class="catalogo-container">
+  <h2>Productos</h2>
+
+  <input 
+    type="text" 
+    placeholder="Buscar productos..."
+    class="buscador"
+    [(ngModel)]="terminoBusqueda"
+    (input)="filtrar()"
+  />
+
+  <div class="grid-productos">
+    <div class="producto-card" *ngFor="let p of productos" (click)="verDetalle(p.id)">
+      <img [src]="p.imagen" alt="Imagen del producto" />
+
+      <div class="info">
+        <h3>{{ p.nombre }}</h3>
+        <p class="descripcion">{{ p.descripcion }}</p>
+
+        <p class="precio">$ {{ p.precio }}</p>
+        <p class="stock">Stock: {{ p.stock }}</p>
+        <div class="rating">
+          ⭐ {{ p.promedio || 0 }} / 5
+        </div>
+      </div>
+
+      <button class="btn-add" (click)="agregarAlCarrito(p); $event.stopPropagation()">
+        Agregar al carrito
+      </button>
+    </div>
+  </div>
+</div>

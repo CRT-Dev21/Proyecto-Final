@@ -1,0 +1,20 @@
+<div class="contenedor">
+  <h2>Pedidos Recibidos</h2>
+
+<div class="pedido" *ngFor="let p of pedidos">
+  <h3>Pedido #{{ p.id }}</h3>
+  <p><b>Fecha: </b> {{ p.fecha }}</p>
+  <p><b>Cliente ID:</b> {{ p.usuarioId }}</p>
+  <p><b>Total:</b> ${{ p.total }}</p>
+  
+  
+  <h4>Productos:</h4>
+  <ul>
+    <li *ngFor="let item of p.items">
+      {{ item.producto.nombre }} | Precio: ${{ item.producto.precio }} | Cantidad: {{item.cantidad}}
+    </li>
+  </ul>
+
+  <hr>
+</div>
+</div>

@@ -1,0 +1,61 @@
+<div class="contenedor">
+<div class="container">
+
+  <h2>Registrar Venta</h2>
+
+  <div class="search-box">
+    <input type="text" [(ngModel)]="busqueda" placeholder="Buscar por ID o nombre..." (keyup.enter)="buscar()">
+    <button (click)="buscar()">Buscar</button>
+  </div>
+
+  <div class="resultados" *ngIf="resultados.length > 0">
+    <h3>Resultados</h3>
+
+    <div class="producto" *ngFor="let p of resultados">
+      <img [src]="p.imagen" alt="img">
+      <div class="info">
+        <strong>{{ p.nombre }}</strong>
+        <span>${{ p.precio }}</span>
+        <span>Stock: {{ p.stock }}</span>
+      </div>
+      <button (click)="agregar(p)">Agregar</button>
+    </div>
+  </div>
+
+  <div class="carrito" *ngIf="carrito.length > 0">
+    <h3>Productos agregados</h3>
+
+    <table>
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Subtotal</th>
+        <th></th>
+      </tr>
+
+      <tr *ngFor="let item of carrito">
+        <td>{{ item.producto.nombre }}</td>
+
+        <td>
+          <input type="number" min="1"
+                 [(ngModel)]="item.cantidad"
+                 (change)="cambiarCantidad(item, item.cantidad)">
+        </td>
+
+        <td>${{ item.producto.precio * item.cantidad }}</td>
+
+        <td>
+          <button class="delete" (click)="quitar(item.producto.id)">X</button>
+        </td>
+      </tr>
+    </table>
+
+    <div class="total">
+      Total: ${{ total }}
+    </div>
+
+    <button class="btn-registrar" (click)="registrarVenta()">Registrar Venta</button>
+
+  </div>
+</div>
+</div>

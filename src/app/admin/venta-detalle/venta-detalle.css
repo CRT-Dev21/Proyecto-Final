@@ -1,0 +1,96 @@
+.contenedor {
+  width: 100%;
+  min-height: 100vh;
+  background: #f4f6f9;
+  padding-top: 15px;
+}
+
+.detalle-container {
+  width: 90%;
+  margin: auto;
+}
+
+.titulo {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #0f172a;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.venta-info {
+  background: #e8f9fb; 
+  padding: 18px 20px;
+  border-radius: 14px;
+  margin: 0 auto 25px;
+  max-width: 900px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 45px;
+
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #0f172a; 
+  border: 2px solid #077a82; 
+}
+
+.venta-info .dato strong {
+  color: #077a82;
+  font-weight: 700;
+}
+
+.venta-info .dato span{
+  margin-left: 6px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.info-item strong {
+  display: block;
+  color: #555;
+  font-size: 1.3rem;
+}
+
+.info-item span {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.monto {
+  color: #077a82;
+}
+
+.subtitulo {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 1.3rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.tabla-detalle {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.tabla-detalle th {
+  padding: 12px;
+  background: #077a82;
+  color: white;
+  font-weight: bold;
+}
+
+.tabla-detalle td {
+  padding: 12px;
+  border-bottom: 1px solid #ccc;
+  text-align: center;
+}
+
+.no-data {
+  text-align: center;
+  margin-top: 30px;
+  color: #999;
+}

@@ -1,0 +1,112 @@
+.contenedor {
+  width: 100%;
+  min-height: 100vh;
+  background: #f4f6f9;
+  padding-top: 15px;
+}
+
+.ventas-container {
+  width: 90%;
+  margin: auto;
+}
+
+.titulo {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #0f172a;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.resumen-info {
+  background: #e8f9fb; 
+  padding: 18px 25px;
+  border-radius: 14px;
+  margin: 0 auto 25px;
+  max-width: 900px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #0f172a;
+  border: 2px solid #077a82; 
+}
+
+.resumen-info .dato strong {
+  color: #077a82;
+  font-weight: 700;
+}
+
+.resumen-info .dato span {
+  margin-left: 6px;
+  font-weight: bold;
+}
+
+.filtro {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.filtro input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #999;
+}
+
+.btn-buscar {
+  padding: 8px 14px;
+  background: #077a82;
+  color: white;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-buscar:hover {
+  background: #05aab6;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.tabla th {
+  padding: 12px;
+  background: #077a82;
+  color: white;
+  font-weight: bold;
+}
+
+.tabla td {
+  padding: 12px;
+  border-bottom: 1px solid #ccc;
+  text-align: center;
+}
+
+.ver-btn {
+  background: #28a745;
+  border: none;
+  padding: 6px 10px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ver-btn:hover {
+  background: #1f7a33;
+}
+
+.no-data {
+  text-align: center;
+  margin-top: 25px;
+  color: #999;
+}

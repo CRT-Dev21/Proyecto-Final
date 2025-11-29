@@ -1,0 +1,48 @@
+<div class="contenedor">
+  <div class="contacto-container">
+    <h2 class="titulo">Contacto</h2>
+
+    <div class="contenido">
+
+      <div class="formulario">
+        <h3>Envíanos un mensaje</h3>
+
+        <form (ngSubmit)="enviarFormulario()">
+          <div class="fila">
+            <input type="text" placeholder="Nombre" [(ngModel)]="nombre" name="nombre">
+            <input type="text" placeholder="Apellido" [(ngModel)]="apellido" name="apellido">
+          </div>
+
+          <input type="email" placeholder="Correo electrónico" [(ngModel)]="correo" name="correo">
+          <textarea rows="5" placeholder="Comentario" [(ngModel)]="mensaje" name="mensaje"></textarea>
+
+          <button type="submit" class="btn-enviar">Enviar</button>
+        </form>
+      </div> 
+
+      <div class="info">
+        <h3>Información del negocio</h3>
+
+        <div class="mapa-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d436.68380367430103!2d-103.31864417283633!3d20.67075604676041!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428b1872bbcc011%3A0x7c8047300842d869!2sPapeler%C3%ADa!5e0!3m2!1sen!2smx!4v1764205722821!5m2!1sen!2smx"
+            allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <div class="iconos">
+          <a href="https://wa.me/5213318876696" target="_blank">
+            <img src="assets/icons/whatsapp.png" alt="WhatsApp">
+          </a>
+          <a href="https://facebook.com" target="_blank">
+            <img src="assets/icons/facebook.png" alt="Facebook">
+          </a>
+          <a href="https://instagram.com" target="_blank">
+            <img src="assets/icons/instagram.png" alt="Instagram">
+          </a>
+        </div>
+
+      </div> 
+
+    </div> 
+
+  </div> 
+</div> 

@@ -1,0 +1,217 @@
+.navbar {
+  width: 100%;
+  background: linear-gradient(to right, #ffffff, #f1f5f9);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  font-family: "Segoe UI", sans-serif;
+  border-bottom: 3px solid #0ea5a0;
+}
+
+nav {
+  box-sizing: border-box;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #0f766e;
+  letter-spacing: -1px;
+  transition: 0.2s ease;
+}
+
+.logo:hover {
+  color: #0ea5a0;
+}
+
+.nav-main,
+.nav-admin {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-main a,
+.nav-admin a {
+  text-decoration: none;
+  color: #334155;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: 0.15s ease-in-out;
+  white-space: nowrap;
+}
+
+.nav-main a:hover,
+.nav-admin a:hover {
+  background: #0ea5a0;
+  color: white;
+}
+
+.nav-admin a {
+  background: rgba(14,165,160,0.12);
+  color: #0f766e;
+  border: 1px solid rgba(14,165,160,0.25);
+}
+
+.nav-admin a:hover {
+  background: #0ea5a0;
+  color: white;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-icon,
+.cart-icon {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14,165,160,0.15);
+  color: #0f766e;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.15s ease;
+  user-select: none;
+  border: 1px solid rgba(14,165,160,0.25);
+}
+
+.user-icon:hover,
+.cart-icon:hover {
+  background: rgba(14,165,160,0.28);
+  transform: translateY(-2px);
+}
+
+.btn-login,
+.btn-register {
+  padding: 10px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.btn-login {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-login:hover {
+  background: #cbd5e1;
+}
+
+.btn-register {
+  background: #0ea5a0;
+  color: white;
+}
+
+.btn-register:hover {
+  background: #0c8e8a;
+}
+
+.user-menu {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  top: 58px;
+  right: 0;
+  width: 180px;
+  background: white;
+  list-style: none;
+  padding: 6px 0;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: 0.18s ease;
+  border: 1px solid #e2e8f0;
+}
+
+.dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+li {
+  cursor: pointer;
+}
+
+.dropdown li {
+  padding: 10px 14px;
+}
+
+.dropdown li a {
+  color: #1e293b;
+  text-decoration: none;
+  display: block;
+  font-weight: 600;
+}
+
+.dropdown li:hover {
+  background: #f1f5f9;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+}
+
+.brand-name {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #0f766e;
+  letter-spacing: -1px;
+  transition: 0.2s ease;
+}
+
+.brand:hover .brand-name {
+  color: #0ea5a0;
+}
+
+@media (max-width: 820px) {
+  .nav-main,
+  .nav-admin {
+    display: none;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+}

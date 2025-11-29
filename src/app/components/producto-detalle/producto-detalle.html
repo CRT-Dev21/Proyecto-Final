@@ -1,0 +1,82 @@
+<div class="contenedor">
+  <div class="producto-detalle-container">
+
+  <div class="producto-imagen">
+    <img [src]="producto.imagen" [alt]="producto.nombre">
+  </div>
+
+  <div class="producto-info">
+
+    <h2 class="titulo">{{ producto.nombre }}</h2>
+    <p class="precio">$ {{ producto.precio }}</p>
+
+    <p class="descripcion">{{ producto.descripcion }}</p>
+
+    <button class="btn-principal"
+            (click)="agregarAlCarrito()"
+            [disabled]="!auth.estaAutenticado()">
+      Agregar al carrito
+    </button>
+
+    <p *ngIf="!auth.estaAutenticado()" class="msg-info">
+      Debes iniciar sesión para agregar productos.
+    </p>
+
+    <hr />
+
+    <div class="seccion-valoraciones">
+
+      <div class="encabezado-valoraciones">
+        <h3>Valoraciones</h3>
+
+        <button *ngIf="puedeMostrarBotonValorar"
+                class="btn-secundario"
+                (click)="mostrarFormValoracion()">
+          Valorar producto
+        </button>
+      </div>
+
+      <div *ngIf="usuarioPuedeValorar && mostrarFormulario"
+           class="form-valoracion">
+
+        <label>Calificación:</label>
+        <select [(ngModel)]="estrellas">
+          <option *ngFor="let n of [1,2,3,4,5]" [value]="n">
+            {{ n }} ⭐
+          </option>
+        </select>
+
+        <label>Comentario:</label>
+        <textarea [(ngModel)]="comentario"></textarea>
+
+        <button (click)="guardarValoracion()" class="btn-principal">
+          Enviar valoración
+        </button>
+      </div>
+
+      <p *ngIf="yaValoro" class="msg-info">
+        Ya has valorado este producto.
+      </p>
+
+      <hr />
+
+      <div *ngIf="producto.valoraciones?.length > 0; else sinValoraciones">
+        <div class="valoracion" *ngFor="let v of producto.valoraciones">
+  <div class="valoracion-header">
+    <p class="stars">⭐ {{ v.estrellas }}</p>
+    <p class="fecha">{{ v.fecha }}</p>
+  </div>
+
+  <p class="comentario">{{ v.comentario }}</p>
+</div>
+
+      </div>
+
+      <ng-template #sinValoraciones>
+        <p class="msg-info">No hay valoraciones aún.</p>
+      </ng-template>
+
+    </div>
+  </div>
+</div>
+</div>

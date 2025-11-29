@@ -1,0 +1,135 @@
+.contenedor {
+  width: 100%;
+  min-height: 100vh;
+  background: #f4f6f9;
+  padding-top: 10px;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #0f172a;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+h1, h3 {
+  text-align: center;
+  color: #333;
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  width: 300px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+}
+
+.search-box button {
+  padding: 10px 15px;
+  border: none;
+  background: #077a82;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background: #05aab6;
+}
+
+.resultados .producto {
+  display: flex;
+  align-items: center;
+  background: #ffffffff;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  gap: 15px;
+}
+
+.producto img {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+}
+
+.producto .info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.producto button {
+  padding: 8px 12px;
+  background: #28a745;
+  color: white;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.producto button:hover {
+  background: #1d7f33;
+}
+
+.carrito table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.carrito th, .carrito td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.carrito input {
+  width: 60px;
+  padding: 5px;
+}
+
+.delete {
+  background: #d9534f;
+  color: white;
+  border-radius: 5px;
+  border: none;
+  padding: 6px;
+}
+
+.total {
+  font-size: 1.3rem;
+  text-align: right;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.btn-registrar {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background: #0077ff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.btn-registrar:hover {
+  background: #0056d8;
+}

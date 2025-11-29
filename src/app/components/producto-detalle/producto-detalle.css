@@ -1,0 +1,134 @@
+.contenedor {
+  width: 100%;
+  min-height: 100vh;
+  background: #f4f6f9;
+  padding-top: 5px;
+}
+
+.producto-detalle-container {
+  max-width: 900px;     
+  margin: 0 auto;      
+  padding: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.producto-imagen img {
+  width: 320px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.producto-info {
+  flex: 1;
+  min-width: 260px;
+}
+
+.titulo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.precio {
+  color: #2b8a3e;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.descripcion {
+  margin: 12px 0 20px;
+  line-height: 1.5;
+}
+
+.btn-principal {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn-principal:disabled {
+  background-color: #94b3ff;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background-color: #198754;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;    
+}
+
+.msg-info {
+  color: #555;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.seccion-valoraciones {
+  max-width: 600px;
+  margin: 0 auto;        
+}
+
+.encabezado-valoraciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-valoracion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.form-valoracion textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.valoracion {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  width: 100%;                    
+  border: 1px solid #eee;
+}
+
+.valoracion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.valoracion .stars {
+  font-size: 19px;
+  font-weight: bold;
+  color: #ffc107;                 
+}
+
+.valoracion .comentario {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.valoracion .fecha {
+  font-size: 13px;
+  color: #777;
+}

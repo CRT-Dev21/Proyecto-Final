@@ -1,0 +1,38 @@
+<div class="contenedor">
+  <div class="detalle-container" *ngIf="venta">
+
+  <h1 class="titulo">Detalle de Venta</h1>
+
+  <div class="venta-info">
+  <div class="dato"><strong>ID Venta:</strong> <span>{{ venta.id }}</span></div>
+  <div class="dato"><strong>Fecha:</strong><span>{{ venta.fecha | date:'dd/MM/yyyy HH:mm' }}</span></div>
+  <div class="dato"><strong>Total:</strong><span>${{ venta.total }}</span></div>
+</div>
+
+
+  <h3 class="subtitulo">Productos</h3>
+
+  <table class="tabla-detalle">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of venta.items">
+        <td>{{ item.producto.nombre }}</td>
+        <td>{{ item.cantidad }}</td>
+        <td>$ {{ item.producto.precio }}</td>
+        <td>$ {{ item.producto.precio * item.cantidad }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p *ngIf="!venta" class="no-data">Venta no encontrada.</p>
+</div>
