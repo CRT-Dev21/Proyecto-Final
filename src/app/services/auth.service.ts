@@ -25,6 +25,27 @@ export class AuthService {
         correo: 'admin@papeleria.com',
         password: 'admin123',
         rol: 'admin'
+      },
+      {
+        id: 2,
+        nombre: 'Cesar',
+        correo: 'cesar@papeleria.com',
+        password: 'cesar123',
+        rol: 'admin'
+      },
+      {
+        id: 3,
+        nombre: 'Oswaldo',
+        correo: 'oswaldo@papeleria.com',
+        password: 'oswaldo123',
+        rol: 'admin'
+      },
+      {
+        id: 4,
+        nombre: 'Sandra',
+        correo: 'sandra@papeleria.com',
+        password: 'sandra123',
+        rol: 'admin'
       }];
       localStorage.setItem(this.usuariosKey, JSON.stringify(admin));
     }
