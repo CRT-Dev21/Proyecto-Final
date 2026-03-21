@@ -10,7 +10,6 @@ export class ChatWidget {
   abierto = false;
 
   abrirChat() {
-    // Abre el widget de Tawk.to programáticamente
     if ((window as any).Tawk_API) {
       (window as any).Tawk_API.maximize();
     }

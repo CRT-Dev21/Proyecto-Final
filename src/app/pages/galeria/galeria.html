@@ -1,20 +1,27 @@
 <div class="contenedor">
   <div class="gallery-container">
-  <h2 class="titulo">Galería de Fotos</h2>
-  <p class="intro">Explora algunos de nuestros productos y conoce nuestra papelería.</p>
+    <h2 class="titulo">Galería de Fotos</h2>
+    <p class="intro">Explora algunos de nuestros productos y conoce nuestra papelería.</p>
 
-  <div class="gallery-grid">
-    <div class="gallery-item" *ngFor="let img of imagenes" (click)="abrirModal(img)">
-      <img [src]="img.src" [alt]="img.titulo">
+    <div class="slider-wrapper">
+      <div class="slider">
+        <div class="slide" *ngFor="let img of imagenes; let i = index"
+             [class.active]="i === sliderIndex">
+          <img [src]="img.src" [alt]="img.titulo">
+          <div class="slide-caption">{{ img.titulo }}</div>
+        </div>
+      </div>
+
+      <button class="slider-btn prev" (click)="sliderAnterior()">&#8249;</button>
+      <button class="slider-btn next" (click)="sliderSiguiente()">&#8250;</button>
+
+      <div class="slider-dots">
+        <span *ngFor="let img of imagenes; let i = index"
+              class="dot"
+              [class.active]="i === sliderIndex"
+              (click)="irASlide(i)">
+        </span>
+      </div>
     </div>
   </div>
-
-  <div class="modal-bg" *ngIf="modalAbierto" (click)="cerrarModal()">
-    <div class="modal-content" (click)="$event.stopPropagation()">
-      <span class="cerrar" (click)="cerrarModal()">×</span>
-      <img [src]="imagenSeleccionada.src">
-      <p>{{ imagenSeleccionada.titulo }}</p>
-    </div>
-  </div>
-</div>
 </div>
